@@ -1,4 +1,39 @@
 const primaryProjects = [
+  {
+    "id": "migracao-votos",
+    "category": "dados",
+    "featured": true,
+    "cardLinkCount": 2,
+    "art": "migration",
+    "name": "Para onde foram os votos?",
+    "title": "O voto é secreto. O que os dados podem nos revelar?",
+    "tag": "PESQUISA ELEITORAL & JORNALISMO DE DADOS",
+    "status": "Portal científico · 2026 · Publicado",
+    "summary": "Investigação sobre mudanças de comparecimento e possíveis fluxos de votos entre os dois turnos da eleição presidencial de 2026, com dados públicos do TSE.",
+    "lead": "O voto é secreto, mas os dados agregados permitem investigar o comportamento coletivo — e os limites do que podemos conhecer.",
+    "context": "A investigação começa pelo comparecimento: sob as restrições adotadas, a programação linear permite deduzir limites para quantos eleitores passaram a votar ou deixaram de votar. Em seguida, modelos estatísticos estimam possíveis fluxos entre candidatos. O portal combina narrativa jornalística e visualização interativa, complementando o Monitor Eleitoral 2026, dedicado à apuração.",
+    "contribution": "Desenvolvimento da investigação, preparação e validação de dados por seção eleitoral, modelagem matemática e estatística, documentação e construção do portal interativo.",
+    "method": "Otimização matemática para limites de comparecimento; compatibilização das bases, ajuste proporcional iterativo (IPF) e estimação de matrizes de transição. Código, notebooks e metodologia estão disponíveis no repositório.",
+    "note": "Projeto independente. Os limites matemáticos dependem das restrições adotadas; os fluxos entre candidatos são estimativas, não trajetórias individuais observadas. Nenhuma inferência identifica o voto de uma pessoa.",
+    "links": [
+      [
+        "Explorar o portal",
+        "https://marcelo7bastos.github.io/migracao-votos-2026-painel/portal.html"
+      ],
+      [
+        "Metodologia",
+        "https://marcelo7bastos.github.io/migracao-votos-2026-painel/metodologia.html"
+      ],
+      [
+        "Código e notebooks",
+        "https://github.com/marcelo7bastos/migracao-votos-2026-painel"
+      ],
+      [
+        "Monitor Eleitoral 2026",
+        "https://marcelo7bastos.github.io/monitor-eleitoral-2026/"
+      ]
+    ]
+  },
   {id:'inflacao',category:'dados',title:'Da inflação ao que importa.',name:'Painéis de inflação (IPCA e IPCA-15)',tag:'DADOS & POLÍTICAS PÚBLICAS',status:'Painéis web · publicados',art:'chart',featured:true,summary:'Dados do IPCA e IPCA-15 organizados para explorar preços, grupos e períodos.',lead:'Uma pergunta econômica precisa de uma forma clara de ser explorada.',context:'O trabalho aproxima indicadores oficiais de uma experiência de consulta: navegação por competência, boletins, gráficos e leitura dos grupos de produtos e serviços.',contribution:'Construção e evolução das análises em Power BI e de uma camada web de exploração, conectadas à preparação e à documentação dos dados.',learning:'Um painel também é uma interface: a forma de organizar o período, a hierarquia e a comparação muda a leitura da informação.',note:'As séries e os valores oficiais estão nos painéis vinculados.',links:[['Abrir IPCA','https://marcelo7bastos.github.io/macroeconomia-agricultura-familiar/docs/gestao/ipca.html'],['Abrir IPCA-15','https://marcelo7bastos.github.io/macroeconomia-agricultura-familiar/docs/gestao/ipca15.html'],['Projeto no GitHub','https://github.com/marcelo7bastos/macroeconomia-agricultura-familiar']]},
   {
     id: 'pu',
@@ -77,7 +112,7 @@ const primaryProjects = [
   {id:'mba',category:'aprender',name:'Pronaf no MBA',title:'Estudar usando uma pergunta concreta.',tag:'FORMAÇÃO & ANÁLISE',status:'Trabalho acadêmico',summary:'Análise estatística, gráficos e apresentação de dados do programa.',context:'Um trabalho de formação que aproxima aprendizagem em dados de uma temática de política pública.',contribution:'Construção de notebook, visualizações e materiais de apresentação sobre o Pronaf.',learning:'Aplicar uma ferramenta a um problema concreto ajuda a entender seus pressupostos e limites.',note:'Descrição acadêmica; não inclui bases ou resultados individuais.',links:[['Materiais públicos','https://github.com/marcelo7bastos/mba_mcdia_est_desc_analise_pronaf']]},
 ];
 
-const featuredOrder = ['pu', 'chat-pronaf', 'inflacao', 'oficina', 'jogos', 'eleitoral'];
+const featuredOrder = ['pu', 'migracao-votos', 'chat-pronaf', 'inflacao', 'eleitoral', 'oficina', 'jogos'];
 
 const primaryCategories={dados:{title:'Dados que ajudam a perguntar melhor.',label:'Dados & políticas públicas',description:'Análises, engenharia de dados e decisões de método. Histórias sobre transformar registros em informação útil.'},ia:{title:'Construir, testar e continuar aprendendo.',label:'IA & experimentos',description:'Pesquisa, interfaces e rotinas. Cada projeto tem seu próprio estado: estudo, teste, evolução ou relato descritivo.'},aprender:{title:'Aprender também é compartilhar.',label:'Aprender & compartilhar',description:'Oficinas, curadoria, métodos e narrativas visuais. Formas de aproximar conhecimento e experiência.'},pessoal:{title:'Pelo prazer de fazer.',label:'Brincadeiras & curiosidade',description:'Pequenos projetos com uma motivação pessoal. Os jogos para minha filha são parte deste laboratório.'}};
 
@@ -136,8 +171,8 @@ const portuguese = {
 
 const language = document.documentElement.lang.split('-')[0];
 const localeModules = {
-  en: () => import('./locale-en.js?v=90fb3de9a51b'),
-  es: () => import('./locale-es.js?v=8e2f9c1b0038'),
+  en: () => import('./locale-en.js?v=20261204-migracao'),
+  es: () => import('./locale-es.js?v=20261204-migracao'),
 };
 const loadLocale = localeModules[language];
 const copy = loadLocale ? (await loadLocale()).default : null;
@@ -168,6 +203,7 @@ function graphic(kind){
  if(kind==='chat')s=`<rect width="400" height="220" fill="#e3dfd0"/><rect x="58" y="25" width="284" height="166" rx="8" fill="${paper}" stroke="#b5bea5"/><rect x="58" y="25" width="284" height="32" rx="8" fill="${ink}"/><circle cx="77" cy="41" r="6" fill="#adc198"/><text x="92" y="44" font-size="9" fill="${paper}" font-family="monospace">chat / pronaf</text><rect x="131" y="71" width="193" height="34" rx="7" fill="#d6e1cf"/><text x="142" y="86" font-size="8" fill="${ink}" font-family="sans-serif">${esc(t("chatLine1"))}</text><text x="142" y="96" font-size="8" fill="${ink}" font-family="sans-serif">${esc(t("chatLine2"))}</text><circle cx="78" cy="124" r="9" fill="${orange}"/><path d="M99 121H299M99 131H278M99 141H228" stroke="#b1bca3" stroke-width="3" stroke-linecap="round"/><rect x="76" y="159" width="248" height="20" rx="4" fill="#eeeede"/><path d="M86 169H178" stroke="#b8bfaa"/><path d="M310 165L315 169L310 173" fill="none" stroke="${ink}"/>`;
  if(kind==='workshop')s=`<rect width="400" height="220" fill="#d4dece"/><g transform="rotate(-5 200 110)"><rect x="66" y="31" width="268" height="156" rx="3" fill="${orange}"/><path d="M269 31V187" stroke="#ead1b3" stroke-dasharray="3 4"/><text x="85" y="57" font-size="8" fill="${paper}" font-family="monospace" letter-spacing="1">${esc(t("workshopHeader"))}</text><text x="82" y="122" font-size="66" fill="${paper}" font-family="Georgia">SI / 25</text><text x="86" y="148" font-size="10" fill="${paper}" font-family="monospace">HACKEANDO O PRONAF</text><text x="86" y="165" font-size="7" fill="#eacfaf" font-family="monospace">${esc(t("workshopTools"))}</text><path d="M283 64V159M288 64V159M297 64V159M302 64V159M310 64V159M316 64V159" stroke="#eec9a8" stroke-width="2"/></g>`;
  if(kind==='game')s=`<rect width="400" height="220" fill="#e8dac7"/><g transform="rotate(6 200 110)"><rect x="102" y="24" width="196" height="173" rx="13" fill="#566b4f"/><rect x="114" y="35" width="172" height="94" rx="5" fill="#243f35"/><rect x="124" y="44" width="152" height="74" rx="2" fill="#cbd69a"/><text x="139" y="65" font-size="8" fill="#536743" font-family="monospace">${esc(t("gameCover"))}</text><path d="M139 80H260M139 98H260" stroke="#a4b475"/>${[0,1,2,3,4,5].map(i=>`<rect x="${143+i*20}" y="76" width="12" height="12" rx="2" fill="#748955"/>`).join('')}<text x="148" y="109" font-size="8" fill="#536743" font-family="monospace">${esc(t("gameCoverFooter"))}</text><path d="M145 143V169M132 156H158" stroke="#e0d8b7" stroke-width="9"/><circle cx="247" cy="149" r="10" fill="#c5815d"/><circle cx="224" cy="166" r="10" fill="#ddaf77"/><path d="M185 178H202" stroke="#a5b08c" stroke-width="4" stroke-linecap="round"/></g>`;
+ if(kind==='migration')s=`<rect width="400" height="220" fill="#e3e6da"/><rect x="24" y="26" width="352" height="168" rx="6" fill="${paper}" stroke="#b0c1a5"/><path d="M165 49V171" stroke="#c4cbbb" stroke-dasharray="3 4"/><g fill="none" stroke-linecap="round"><path d="M48 70H137M48 110H137M48 150H137" stroke="#d7ddd0" stroke-width="2"/><path d="M58 70H110M73 110H128M63 150H118" stroke="#7d9e84" stroke-width="5"/><path d="M58 63V77M110 63V77M73 103V117M128 103V117M63 143V157M118 143V157" stroke="${ink}" stroke-width="1.5"/></g><path d="M191 56 C245 56 274 56 343 56 L343 82 C274 82 245 83 191 83Z" fill="#7d9e84" opacity=".8"/><path d="M191 83 C245 83 274 126 343 126 L343 139 C274 139 245 96 191 96Z" fill="#7d9e84" opacity=".5"/><path d="M191 110 C245 110 274 82 343 82 L343 97 C274 97 245 125 191 125Z" fill="#be6549" opacity=".6"/><path d="M191 125 C245 125 274 97 343 97 L343 126 C274 126 245 154 191 154Z" fill="#be6549" opacity=".8"/><path d="M191 164 C245 164 274 139 343 139 L343 164 C274 164 245 176 191 176Z" fill="#9cac91" opacity=".7"/><g fill="${ink}"><rect x="182" y="56" width="9" height="40" rx="2"/><rect x="182" y="110" width="9" height="44" rx="2"/><rect x="182" y="164" width="9" height="12" rx="2"/><rect x="343" y="56" width="9" height="41" rx="2"/><rect x="343" y="97" width="9" height="42" rx="2"/><rect x="343" y="139" width="9" height="25" rx="2"/></g>`;
  return open+s+'</svg>';
 }
 

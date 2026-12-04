@@ -1,5 +1,23 @@
 export default {
   "projects": {
+    "migracao-votos": {    
+      "name": "¿Adónde fueron los votos?",    
+      "title": "El voto es secreto. ¿Qué pueden revelarnos los datos?",    
+      "tag": "INVESTIGACIÓN ELECTORAL Y PERIODISMO DE DATOS",    
+      "status": "Portal de divulgación científica · 2026 · Publicado",    
+      "summary": "Una investigación sobre los cambios de participación y los posibles flujos de votos entre las dos vueltas de la elección presidencial brasileña de 2026, con datos públicos del TSE.",    
+      "lead": "El voto es secreto, pero los datos agregados permiten investigar el comportamiento colectivo y los límites de lo que podemos conocer.",    
+      "context": "La investigación comienza con la participación: bajo las restricciones adoptadas, la programación lineal permite deducir límites de cuántos electores empezaron o dejaron de votar. Después, modelos estadísticos estiman posibles flujos entre candidatos. El portal combina narrativa periodística y visualización interactiva, como complemento del Monitor Electoral 2026, dedicado al escrutinio.",    
+      "contribution": "Desarrollo de la investigación, preparación y validación de los datos por sección electoral, modelado matemático y estadístico, documentación y construcción del portal interactivo.",    
+      "method": "Optimización matemática para los límites de participación; compatibilización de bases, ajuste proporcional iterativo (IPF) y estimación de matrices de transición. El repositorio contiene código, cuadernos y metodología.",    
+      "note": "Proyecto independiente. Los límites matemáticos dependen de las restricciones adoptadas; los flujos entre candidatos son estimaciones, no trayectorias individuales observadas. Ninguna inferencia identifica el voto de una persona.",    
+      "linkLabels": [    
+        "Explorar el portal (portugués)",    
+        "Metodología (portugués)",    
+        "Código y cuadernos",    
+        "Monitor Electoral 2026"    
+      ]    
+    },
     "inflacao": {
       "name": "Paneles de inflación (IPCA e IPCA-15)",
       "title": "Entender lo que importa de la inflación.",

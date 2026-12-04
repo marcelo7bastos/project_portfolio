@@ -1,5 +1,23 @@
 export default {
   "projects": {
+    "migracao-votos": {    
+      "name": "Where did the votes go?",    
+      "title": "The ballot is secret. What can data tell us?",    
+      "tag": "ELECTORAL RESEARCH & DATA JOURNALISM",    
+      "status": "Science communication portal · 2026 · Published",    
+      "summary": "An investigation of turnout changes and possible vote flows between the two rounds of Brazil’s 2026 presidential election, using public TSE data.",    
+      "lead": "The ballot is secret, but aggregate data can help us explore collective behavior and the limits of what we can know.",    
+      "context": "The investigation begins with turnout: under the adopted constraints, linear programming provides bounds on how many voters started or stopped voting. Statistical models then estimate possible flows between candidates. The portal combines a journalistic narrative with interactive visualization, complementing the 2026 Election Monitor focused on vote counting.",    
+      "contribution": "Development of the investigation, preparation and validation of polling-section data, mathematical and statistical modeling, documentation and construction of the interactive portal.",    
+      "method": "Mathematical optimization for turnout bounds; data reconciliation, iterative proportional fitting (IPF) and transition matrix estimation. The repository provides code, notebooks and methodology.",    
+      "note": "Independent project. Mathematical bounds depend on the adopted constraints; flows between candidates are estimates, not observed individual trajectories. No inference identifies how any individual voted.",    
+      "linkLabels": [    
+        "Explore the portal (Portuguese)",    
+        "Methodology (Portuguese)",    
+        "Code and notebooks",    
+        "2026 Election Monitor"    
+      ]    
+    },
     "inflacao": {
       "name": "Inflation dashboards (IPCA and IPCA-15)",
       "title": "Making sense of inflation.",
